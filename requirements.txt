@@ -1,0 +1,10 @@
+# ATVP dependencies
+# NOTE: PyYAML is INTENTIONALLY pinned to a vulnerable version (A06:2021 /
+# CVE-2020-14343). The 5.3.1 wheel is only published for CPython <= 3.8, which
+# is why the Docker image is based on python:3.8-slim (see Dockerfile). Do not
+# "fix" this pin -- the whole point of this lab is that it is old.
+Flask==2.3.3
+Werkzeug==2.3.7
+Jinja2==3.1.2
+requests==2.31.0
+PyYAML==5.3.1

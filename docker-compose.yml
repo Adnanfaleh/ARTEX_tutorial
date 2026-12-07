@@ -1,0 +1,34 @@
+version: '3.8'
+services:
+  atvp-app:
+    build: .
+    container_name: atvp_app
+    ports:
+      - "5000:5000"
+    networks:
+      - atvp_internal
+    environment:
+      - FLASK_ENV=development
+      - INSTRUCTOR_HINTS=false
+      # A05:2021 - dummy "secret" intentionally exposed via /api/system/debug.
+      - SECRET_KEY=vulnerable_dummy_key_123
+    volumes:
+      - ./logs:/app/logs
+    # Restrict outbound access in production; kept open here only for the
+    # initial pip install during build. Deploy ONLY on an isolated local network.
+
+  # Placeholder for ARTEX (to be run by the student/instructor)
+  # artex-agent:
+  #   image: ghcr.io/baarai/artex:latest
+  #   container_name: artex_agent
+  #   ports:
+  #     - "3000:3000"
+  #     - "8788:8788"
+  #   networks:
+  #     - atvp_internal
+  #   environment:
+  #     - ARTEX_TARGET_URL=http://atvp-app:5000
+
+networks:
+  atvp_internal:
+    driver: bridge

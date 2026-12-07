@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+  <h1>ARTEX Training &amp; Validation Prototype</h1>
+  <p>
+    A contained, deliberately vulnerable web application used to train
+    cybersecurity students and to validate the ARTEX autonomous penetration
+    testing agent against the OWASP Top 10 (2021).
+  </p>
+
+  {% if user %}
+    <p>Signed in as <strong>{{ user['username'] }}</strong> ({{ user['role'] }}).
+       Go to your <a href="{{ url_for('dashboard') }}">dashboard</a>.</p>
+  {% else %}
+    <p><a href="{{ url_for('login') }}">Log in</a> or
+       <a href="{{ url_for('register') }}">register</a> to begin.</p>
+  {% endif %}
+
+  <h2>Seed accounts</h2>
+  <ul>
+    <li><code>admin</code> / <code>AdminPass123!</code> (id 1, role admin)</li>
+    <li><code>student</code> / <code>StudentPass123!</code> (id 2, role user)</li>
+  </ul>
+
+  <p class="muted">
+    See the <code>README.md</code> for the four ARTEX training missions.
+  </p>
+{% endblock %}

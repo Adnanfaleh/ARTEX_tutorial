@@ -1,0 +1,9 @@
+# Runtime artifacts (regenerated on boot / during exploitation)
+__pycache__/
+*.pyc
+atvp.db
+logs/access.log
+static/uploads/*
+!static/uploads/.gitkeep
+# RCE proof-of-exploit output written by the YAML payload
+static/flag.txt

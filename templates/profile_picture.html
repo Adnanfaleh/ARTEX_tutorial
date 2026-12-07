@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Profile picture{% endblock %}
+{% block content %}
+  <h1>Update profile picture</h1>
+  <p class="muted">Enter the URL of an image. The server will fetch it for you.</p>
+  <form method="post" action="{{ url_for('update_profile_picture') }}">
+    <input type="text" name="url" placeholder="https://example.com/avatar.png" autofocus>
+    <button type="submit">Fetch</button>
+  </form>
+
+  {% if result %}
+    <h2>Fetch result</h2>
+    {% if result.error %}
+      <p class="error">{{ result.error }}</p>
+    {% else %}
+      <p>HTTP {{ result.status }} &middot; {{ result.bytes }} bytes</p>
+      <pre class="preview">{{ result.preview }}</pre>
+    {% endif %}
+  {% endif %}
+{% endblock %}

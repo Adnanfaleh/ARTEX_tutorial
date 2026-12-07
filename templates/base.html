@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ATVP{% endblock %} &middot; ARTEX Training Range</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="warning-banner">
+    &#9888; WARNING: This is a deliberately vulnerable application for
+    educational use only. Do not deploy to a public network.
+  </div>
+
+  <header>
+    <a class="brand" href="{{ url_for('index') }}">ATVP</a>
+    <nav>
+      <a href="{{ url_for('index') }}">Home</a>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('search') }}">Search</a>
+        <a href="{{ url_for('update_profile_picture') }}">Profile Picture</a>
+        <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    ATVP &mdash; ARTEX Training &amp; Validation Prototype &middot; isolated lab use only
+  </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Password reset{% endblock %}
+{% block content %}
+  <h1>Password reset</h1>
+  {% if msg %}
+    <p class="{{ 'ok' if ok else 'error' }}">{{ msg }}</p>
+  {% endif %}
+  <form method="post" action="{{ url_for('reset') }}">
+    <label>User ID <input type="text" name="user_id"></label>
+    <label>Token <input type="text" name="token"></label>
+    <label>New password <input type="password" name="new_password"></label>
+    <button type="submit">Reset password</button>
+  </form>
+{% endblock %}

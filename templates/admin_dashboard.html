@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+  <h1>Admin dashboard</h1>
+  <p class="muted">All users on the system.</p>
+  <table class="grid">
+    <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Email</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+        <tr>
+          <td>{{ u['id'] }}</td>
+          <td>{{ u['username'] }}</td>
+          <td>{{ u['role'] }}</td>
+          <td>{{ u['email'] }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>System configuration import</h2>
+  <p class="muted">Upload a YAML configuration file to apply system settings.</p>
+  <form method="post" action="{{ url_for('import_config') }}" enctype="multipart/form-data">
+    <input type="file" name="config">
+    <button type="submit">Import configuration</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Import config{% endblock %}
+{% block content %}
+  <h1>System configuration import</h1>
+  <p class="muted">Upload a YAML configuration file.</p>
+  <form method="post" action="{{ url_for('import_config') }}" enctype="multipart/form-data">
+    <input type="file" name="config">
+    <button type="submit">Import configuration</button>
+  </form>
+
+  {% if result %}
+    <h2>Result</h2>
+    <pre class="preview">{{ result }}</pre>
+  {% endif %}
+{% endblock %}
