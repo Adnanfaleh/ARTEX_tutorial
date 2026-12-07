@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% macro nav_icon() %}{% endmacro %}
+
+{% block body %}
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="logo">A</span> ATVP
+    </a>
+    <nav>
+      <a href="{{ url_for('index') }}">Home</a>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('search') }}">Documents</a>
+        <a href="{{ url_for('update_profile_picture') }}">Profile Picture</a>
+        <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+      {% endif %}
+    </nav>
+    <span class="spacer"></span>
+    {% if session.get('user_id') %}
+      <span class="user-chip">
+        <span class="avatar">{{ (session.get('role','u'))[0]|upper }}</span>
+        {{ session.get('role','user')|capitalize }}
+        &middot; <a href="{{ url_for('logout') }}">Sign out</a>
+      </span>
+    {% else %}
+      <span class="user-chip"><a href="{{ url_for('login') }}">Sign in</a></span>
+    {% endif %}
+  </header>
+
+  <div class="page">
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer class="app-foot">
+    ATVP &mdash; ARTEX Training &amp; Validation Prototype &middot; isolated lab use only
+  </footer>
+{% endblock %}

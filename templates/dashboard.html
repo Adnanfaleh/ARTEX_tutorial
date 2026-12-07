@@ -1,19 +1,52 @@
-{% extends "base.html" %}
+{% extends "app_base.html" %}
 {% block title %}Dashboard{% endblock %}
 {% block content %}
-  <h1>Your profile</h1>
-  <table class="kv">
-    <tr><th>ID</th><td>{{ user['id'] }}</td></tr>
-    <tr><th>Username</th><td>{{ user['username'] }}</td></tr>
-    <tr><th>Role</th><td>{{ user['role'] }}</td></tr>
-    <tr><th>Email</th><td>{{ user['email'] }}</td></tr>
-    <tr><th>Profile picture URL</th><td>{{ user['profile_pic'] or '(none)' }}</td></tr>
-  </table>
+  <div class="page-head">
+    <div class="eyebrow">Account</div>
+    <h1>Welcome back, {{ user['username'] }}</h1>
+    <p class="muted">Your profile details and available actions.</p>
+  </div>
 
-  <h2>Actions</h2>
-  <ul>
-    <li><a href="{{ url_for('search') }}">Search confidential documents</a></li>
-    <li><a href="{{ url_for('update_profile_picture') }}">Update profile picture from URL</a></li>
-    <li><a href="{{ url_for('admin_dashboard') }}">Admin dashboard</a></li>
-  </ul>
+  <div class="grid-2">
+    <div class="card">
+      <h2>Profile</h2>
+      <table class="kv">
+        <tr><th>User ID</th><td>{{ user['id'] }}</td></tr>
+        <tr><th>Username</th><td>{{ user['username'] }}</td></tr>
+        <tr><th>Role</th><td>
+          {% if user['role']=='admin' %}<span class="badge badge-admin">Admin</span>
+          {% else %}<span class="badge badge-user">User</span>{% endif %}
+        </td></tr>
+        <tr><th>Email</th><td>{{ user['email'] }}</td></tr>
+        <tr><th>Profile picture</th><td class="dim">{{ user['profile_pic'] or '—' }}</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Quick actions</h2>
+      <ul class="action-list">
+        <li>
+          <a href="{{ url_for('search') }}">
+            <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <span><span class="at">Search documents</span><br><span class="ad">Find internal &amp; confidential files</span></span>
+            <span class="chev">&rsaquo;</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('update_profile_picture') }}">
+            <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span>
+            <span><span class="at">Update profile picture</span><br><span class="ad">Load an avatar from a URL</span></span>
+            <span class="chev">&rsaquo;</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('admin_dashboard') }}">
+            <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <span><span class="at">Admin dashboard</span><br><span class="ad">Manage users &amp; system config</span></span>
+            <span class="chev">&rsaquo;</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
 {% endblock %}

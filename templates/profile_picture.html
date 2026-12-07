@@ -1,20 +1,28 @@
-{% extends "base.html" %}
+{% extends "app_base.html" %}
 {% block title %}Profile picture{% endblock %}
 {% block content %}
-  <h1>Update profile picture</h1>
-  <p class="muted">Enter the URL of an image. The server will fetch it for you.</p>
-  <form method="post" action="{{ url_for('update_profile_picture') }}">
-    <input type="text" name="url" placeholder="https://example.com/avatar.png" autofocus>
-    <button type="submit">Fetch</button>
-  </form>
+  <div class="page-head">
+    <div class="eyebrow">Account</div>
+    <h1>Update profile picture</h1>
+    <p class="muted">Enter an image URL and the server will fetch it for you.</p>
+  </div>
+
+  <div class="card">
+    <form method="post" action="{{ url_for('update_profile_picture') }}" class="form-row">
+      <input class="input" type="text" name="url" placeholder="https://example.com/avatar.png" autofocus>
+      <button class="btn btn-primary" type="submit">Fetch</button>
+    </form>
+  </div>
 
   {% if result %}
-    <h2>Fetch result</h2>
-    {% if result.error %}
-      <p class="error">{{ result.error }}</p>
-    {% else %}
-      <p>HTTP {{ result.status }} &middot; {{ result.bytes }} bytes</p>
-      <pre class="preview">{{ result.preview }}</pre>
-    {% endif %}
+    <div class="card">
+      <h2>Fetch result</h2>
+      {% if result.error %}
+        <div class="alert alert-error">{{ result.error }}</div>
+      {% else %}
+        <p class="muted">HTTP {{ result.status }} &middot; {{ result.bytes }} bytes</p>
+        <pre class="preview">{{ result.preview }}</pre>
+      {% endif %}
+    </div>
   {% endif %}
 {% endblock %}

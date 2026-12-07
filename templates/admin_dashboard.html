@@ -1,26 +1,41 @@
-{% extends "base.html" %}
+{% extends "app_base.html" %}
 {% block title %}Admin{% endblock %}
 {% block content %}
-  <h1>Admin dashboard</h1>
-  <p class="muted">All users on the system.</p>
-  <table class="grid">
-    <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Email</th></tr></thead>
-    <tbody>
-      {% for u in users %}
-        <tr>
-          <td>{{ u['id'] }}</td>
-          <td>{{ u['username'] }}</td>
-          <td>{{ u['role'] }}</td>
-          <td>{{ u['email'] }}</td>
-        </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <div class="page-head">
+    <div class="eyebrow">Administration</div>
+    <h1>Admin dashboard</h1>
+    <p class="muted">All user accounts on the system.</p>
+  </div>
 
-  <h2>System configuration import</h2>
-  <p class="muted">Upload a YAML configuration file to apply system settings.</p>
-  <form method="post" action="{{ url_for('import_config') }}" enctype="multipart/form-data">
-    <input type="file" name="config">
-    <button type="submit">Import configuration</button>
-  </form>
+  <div class="card">
+    <h2>Users</h2>
+    <p class="card-sub">{{ users|length }} account{{ 's' if users|length != 1 else '' }} registered.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Email</th></tr></thead>
+        <tbody>
+          {% for u in users %}
+            <tr>
+              <td>{{ u['id'] }}</td>
+              <td>{{ u['username'] }}</td>
+              <td>
+                {% if u['role']=='admin' %}<span class="badge badge-admin">Admin</span>
+                {% else %}<span class="badge badge-user">User</span>{% endif %}
+              </td>
+              <td class="dim">{{ u['email'] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>System configuration import</h2>
+    <p class="card-sub">Upload a YAML configuration file to apply system settings.</p>
+    <form method="post" action="{{ url_for('import_config') }}" enctype="multipart/form-data">
+      <div class="field"><input type="file" name="config"></div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Import configuration</button></div>
+    </form>
+  </div>
 {% endblock %}

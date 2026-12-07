@@ -1,15 +1,23 @@
-{% extends "base.html" %}
+{% extends "app_base.html" %}
 {% block title %}Import config{% endblock %}
 {% block content %}
-  <h1>System configuration import</h1>
-  <p class="muted">Upload a YAML configuration file.</p>
-  <form method="post" action="{{ url_for('import_config') }}" enctype="multipart/form-data">
-    <input type="file" name="config">
-    <button type="submit">Import configuration</button>
-  </form>
+  <div class="page-head">
+    <div class="eyebrow">Administration</div>
+    <h1>System configuration import</h1>
+    <p class="muted">Upload a YAML configuration file.</p>
+  </div>
+
+  <div class="card">
+    <form method="post" action="{{ url_for('import_config') }}" enctype="multipart/form-data">
+      <div class="field"><input type="file" name="config"></div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Import configuration</button></div>
+    </form>
+  </div>
 
   {% if result %}
-    <h2>Result</h2>
-    <pre class="preview">{{ result }}</pre>
+    <div class="card">
+      <h2>Result</h2>
+      <pre class="preview">{{ result }}</pre>
+    </div>
   {% endif %}
 {% endblock %}
