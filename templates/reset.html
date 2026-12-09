@@ -1,14 +1,28 @@
-{% extends "base.html" %}
+{% extends "auth_base.html" %}
 {% block title %}Password reset{% endblock %}
 {% block content %}
   <h1>Password reset</h1>
-  {% if msg %}
-    <p class="{{ 'ok' if ok else 'error' }}">{{ msg }}</p>
-  {% endif %}
+  <p class="sub">Reset an account password with a valid token.</p>
+
+  {% if msg %}<div class="alert {{ 'alert-ok' if ok else 'alert-error' }}">{{ msg }}</div>{% endif %}
+
   <form method="post" action="{{ url_for('reset') }}">
-    <label>User ID <input type="text" name="user_id"></label>
-    <label>Token <input type="text" name="token"></label>
-    <label>New password <input type="password" name="new_password"></label>
-    <button type="submit">Reset password</button>
+    <div class="field">
+      <label for="user_id">User ID</label>
+      <input class="input" id="user_id" type="text" name="user_id">
+    </div>
+    <div class="field">
+      <label for="token">Reset token</label>
+      <input class="input" id="token" type="text" name="token">
+    </div>
+    <div class="field">
+      <label for="new_password">New password</label>
+      <input class="input" id="new_password" type="password" name="new_password">
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary btn-block" type="submit">Reset password</button>
+    </div>
   </form>
+
+  <p class="auth-alt"><a href="{{ url_for('login') }}">Back to sign in</a></p>
 {% endblock %}

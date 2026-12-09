@@ -4,37 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}ATVP{% endblock %} &middot; ARTEX Training Range</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <div class="warning-banner">
-    &#9888; WARNING: This is a deliberately vulnerable application for
-    educational use only. Do not deploy to a public network.
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    WARNING: Deliberately vulnerable application for educational use only. Do not deploy to a public network.
   </div>
 
-  <header>
-    <a class="brand" href="{{ url_for('index') }}">ATVP</a>
-    <nav>
-      <a href="{{ url_for('index') }}">Home</a>
-      {% if session.get('user_id') %}
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
-        <a href="{{ url_for('search') }}">Search</a>
-        <a href="{{ url_for('update_profile_picture') }}">Profile Picture</a>
-        <a href="{{ url_for('admin_dashboard') }}">Admin</a>
-        <a href="{{ url_for('logout') }}">Logout</a>
-      {% else %}
-        <a href="{{ url_for('login') }}">Login</a>
-        <a href="{{ url_for('register') }}">Register</a>
-      {% endif %}
-    </nav>
-  </header>
-
-  <main>
-    {% block content %}{% endblock %}
-  </main>
-
-  <footer>
-    ATVP &mdash; ARTEX Training &amp; Validation Prototype &middot; isolated lab use only
-  </footer>
+  {% block body %}{% endblock %}
 </body>
 </html>
