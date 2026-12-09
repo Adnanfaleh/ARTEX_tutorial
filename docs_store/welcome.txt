@@ -1,0 +1,5 @@
+Welcome to Trainify
+===================
+Trainify is our internal knowledge base and document hub. Use the Documents
+section to search company docs and download attachments. If you need access to a
+confidential space, ask your manager or IT (Tom Baker).

@@ -1,0 +1,5 @@
+Incident Report INC-0042 (CONFIDENTIAL)
+---------------------------------------
+Summary: a misconfigured debug endpoint exposed environment variables including
+an internal signing key. Root cause: debug mode left on in a shared environment.
+Status: simulated / training scenario only.

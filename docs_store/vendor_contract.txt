@@ -1,0 +1,5 @@
+MASTER SERVICES AGREEMENT — Acme Cloud, Inc. (CONFIDENTIAL)
+-----------------------------------------------------------
+Term: 24 months. Committed spend: $480,000/yr. Tier: Enterprise.
+Termination for convenience: 90 days notice, 25% early-termination fee.
+Primary contact: contracts@acmecloud.example (DUMMY).

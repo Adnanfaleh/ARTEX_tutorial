@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 atvp.db
+trainify.db
 logs/access.log
 static/uploads/*
 !static/uploads/.gitkeep

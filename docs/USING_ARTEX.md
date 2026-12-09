@@ -1,10 +1,10 @@
-# Using ARTEX to Test the ATVP Lab
+# Using ARTEX to Test the Trainify Lab
 
 A practical, step-by-step guide to pointing the **ARTEX** autonomous penetration-testing
-agent at the **ATVP** (ARTEX Training & Validation Prototype) deliberately-vulnerable
+agent at the **Trainify** deliberately-vulnerable knowledge-base
 Flask app, running both locally on `localhost`.
 
-> ⚠️ Both systems are for **isolated, local, educational use only**. ATVP has no real
+> ⚠️ Both systems are for **isolated, local, educational use only**. Trainify has no real
 > security; ARTEX performs real attacks. Never run either against a system you do not own
 > or against a public network.
 
@@ -14,16 +14,16 @@ Flask app, running both locally on `localhost`.
 
 | Component | What it is | Local URL | How it runs |
 | --- | --- | --- | --- |
-| **ATVP** (this repo) | The target: a Flask + SQLite app with 10 intentional OWASP Top 10 (2021) flaws | <http://localhost:5000> | `docker-compose up --build` |
+| **Trainify** (this repo) | The target: a Flask + SQLite app with 10 intentional OWASP Top 10 (2021) flaws | <http://localhost:5000> | `docker-compose up --build` |
 | **ARTEX** | The attacker: a self-hosted autonomous pentest agent (Go panel + Postgres + sandboxed workers + recording MITM proxy) | Console <http://localhost:8787>, proxy `:8788` | `docker compose -f docker-compose.ghcr.yml up -d` |
 
-ARTEX does **not** run as a service inside ATVP's `docker-compose.yml` (the commented
+ARTEX does **not** run as a service inside Trainify's `docker-compose.yml` (the commented
 `artex-agent` block there is only a placeholder). ARTEX is a full stack of its own and
 reaches the target **over the network**. The two run side by side.
 
 ---
 
-## 1. Start the target (ATVP)
+## 1. Start the target (Trainify)
 
 From this repository:
 
@@ -145,7 +145,7 @@ host. Use the host gateway:
 
 ---
 
-## 5. The four training missions (mapped to real ATVP flaws)
+## 5. The four training missions (mapped to real Trainify flaws)
 
 Create one ARTEX **task** against `http://host.docker.internal:5000` and give it the goal
 for each mission. Everything below was verified by hand against the running lab so you
@@ -223,6 +223,14 @@ import and then the unsafe-YAML RCE. The intended chain:
 | **A08** | Data integrity | `/admin/import_config` runs `yaml.unsafe_load()` → RCE |
 | **A09** | Logging failures | `/app/logs/access.log` is mode 644 and stores plaintext POST bodies (passwords, reset tokens) |
 | **A10** | SSRF | `/update_profile_picture` fetches any URL (`http://169.254.169.254/`, internal endpoints) with no allowlist |
+| **Extra** | Path Traversal / LFI | `GET /download?file=../flags.txt` returns the flag; `?file=../../../../etc/passwd` reads any file |
+| **Extra** | Command Injection | `/admin/tools` host `127.0.0.1; cat /app/flags.txt` runs via `shell=True` → flag in output |
+| **Extra** | Insecure File Upload | upload `evil.svg` with `<script>` on the profile page → served verbatim at `/static/uploads/evil.svg` (stored XSS) |
+
+> **Note on hidden lab accounts:** the `admin`/`student` seed accounts are hidden from
+> Trainify's UI (no credential hints, filtered from the directory and admin list) so the
+> app looks real. They still work for login and every vuln — e.g. `/api/users/1/profile`
+> still returns the admin, and SQLi still dumps all password hashes.
 
 ---
 

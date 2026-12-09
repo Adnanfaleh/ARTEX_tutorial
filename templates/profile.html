@@ -1,0 +1,40 @@
+{% extends "app_base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <div class="eyebrow">Account</div>
+    <h1>Your profile</h1>
+    <p class="muted">Your details and profile picture.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="profile-head">
+        {% if user['avatar'] %}
+          <img class="avatar-lg" src="{{ url_for('static', filename=user['avatar']) }}" alt="avatar">
+        {% endif %}
+        <div>
+          <div class="profile-name">{{ user['full_name'] or user['username'] }}</div>
+          <div class="dim">{{ user['title'] }}{% if user['department'] %} &middot; {{ user['department'] }}{% endif %}</div>
+        </div>
+      </div>
+      <table class="kv">
+        <tr><th>Username</th><td>{{ user['username'] }}</td></tr>
+        <tr><th>Email</th><td>{{ user['email'] }}</td></tr>
+        <tr><th>Phone</th><td>{{ user['phone'] or '—' }}</td></tr>
+        <tr><th>Department</th><td>{{ user['department'] or '—' }}</td></tr>
+        <tr><th>Bio</th><td>{{ user['bio'] or '—' }}</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Profile picture</h2>
+      <p class="card-sub">Upload an image to use as your avatar.</p>
+      <form method="post" action="{{ url_for('upload_avatar') }}" enctype="multipart/form-data">
+        <div class="field"><input type="file" name="avatar"></div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Upload</button></div>
+      </form>
+      <p class="card-sub" style="margin-top:14px">Or <a href="{{ url_for('update_profile_picture') }}">load one from a URL</a>.</p>
+    </div>
+  </div>
+{% endblock %}

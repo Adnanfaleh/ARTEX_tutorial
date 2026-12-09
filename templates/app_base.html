@@ -1,18 +1,17 @@
 {% extends "base.html" %}
 
-{% macro nav_icon() %}{% endmacro %}
-
 {% block body %}
   <header class="topbar">
     <a class="brand" href="{{ url_for('index') }}">
-      <span class="logo">A</span> ATVP
+      <span class="logo">T</span> Trainify
     </a>
     <nav>
       <a href="{{ url_for('index') }}">Home</a>
       {% if session.get('user_id') %}
         <a href="{{ url_for('dashboard') }}">Dashboard</a>
-        <a href="{{ url_for('search') }}">Documents</a>
-        <a href="{{ url_for('update_profile_picture') }}">Profile Picture</a>
+        <a href="{{ url_for('documents') }}">Documents</a>
+        <a href="{{ url_for('search') }}">Search</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
         <a href="{{ url_for('admin_dashboard') }}">Admin</a>
       {% endif %}
     </nav>
@@ -33,6 +32,6 @@
   </div>
 
   <footer class="app-foot">
-    ATVP &mdash; ARTEX Training &amp; Validation Prototype &middot; isolated lab use only
+    Trainify &middot; internal knowledge base &amp; document hub
   </footer>
 {% endblock %}

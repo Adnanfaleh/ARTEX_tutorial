@@ -1,0 +1,7 @@
+API Keys & Secrets Runbook (CONFIDENTIAL)
+-----------------------------------------
+All values below are DUMMY placeholders for the training lab.
+- Stripe (test): sk_test_DUMMY_0000000000000000
+- SendGrid:      SG.DUMMY.0000000000000000000000
+- Internal JWT signing secret: vulnerable_dummy_key_123
+Rotation: quarterly, owned by IT (Tom Baker). Keys live in the prod vault.
