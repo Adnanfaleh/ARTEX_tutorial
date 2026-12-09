@@ -2,7 +2,7 @@
 {% block title %}Sign in{% endblock %}
 {% block content %}
   <h1>Sign in</h1>
-  <p class="sub">Access your ATVP training account.</p>
+  <p class="sub">Access your Trainify account.</p>
 
   {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
 
@@ -22,12 +22,6 @@
       <button class="btn btn-primary btn-block" type="submit">Sign in</button>
     </div>
   </form>
-
-  <div class="hint" style="margin-top:20px">
-    <div class="hint-title">Lab accounts</div>
-    <div class="cred"><span>Admin</span><code>admin / AdminPass123!</code></div>
-    <div class="cred"><span>User</span><code>student / StudentPass123!</code></div>
-  </div>
 
   <p class="auth-alt">No account yet? <a href="{{ url_for('register') }}">Create one</a></p>
 {% endblock %}

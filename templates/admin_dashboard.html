@@ -4,30 +4,35 @@
   <div class="page-head">
     <div class="eyebrow">Administration</div>
     <h1>Admin dashboard</h1>
-    <p class="muted">All user accounts on the system.</p>
+    <p class="muted">Manage employees and system settings.</p>
   </div>
 
   <div class="card">
-    <h2>Users</h2>
-    <p class="card-sub">{{ users|length }} account{{ 's' if users|length != 1 else '' }} registered.</p>
+    <h2>Employees</h2>
+    <p class="card-sub">{{ users|length }} employee{{ 's' if users|length != 1 else '' }}.</p>
     <div class="table-wrap">
       <table class="data">
-        <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Email</th></tr></thead>
+        <thead><tr><th>ID</th><th>Name</th><th>Username</th><th>Department</th><th>Title</th><th>Email</th></tr></thead>
         <tbody>
           {% for u in users %}
             <tr>
               <td>{{ u['id'] }}</td>
+              <td>{{ u['full_name'] }}</td>
               <td>{{ u['username'] }}</td>
-              <td>
-                {% if u['role']=='admin' %}<span class="badge badge-admin">Admin</span>
-                {% else %}<span class="badge badge-user">User</span>{% endif %}
-              </td>
+              <td class="dim">{{ u['department'] }}</td>
+              <td class="dim">{{ u['title'] }}</td>
               <td class="dim">{{ u['email'] }}</td>
             </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
+  </div>
+
+  <div class="card">
+    <h2>Network diagnostics</h2>
+    <p class="card-sub">Check connectivity from the server.</p>
+    <a class="btn btn-ghost" href="{{ url_for('admin_tools') }}">Open network tools</a>
   </div>
 
   <div class="card">

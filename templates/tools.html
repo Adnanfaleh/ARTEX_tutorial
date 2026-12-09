@@ -1,0 +1,23 @@
+{% extends "app_base.html" %}
+{% block title %}Network tools{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <div class="eyebrow">Administration</div>
+    <h1>Network diagnostics</h1>
+    <p class="muted">Ping a host to check connectivity from the server.</p>
+  </div>
+
+  <div class="card">
+    <form method="post" action="{{ url_for('admin_tools') }}" class="form-row">
+      <input class="input" type="text" name="host" placeholder="e.g. 127.0.0.1" autofocus>
+      <button class="btn btn-primary" type="submit">Ping</button>
+    </form>
+  </div>
+
+  {% if output is not none %}
+    <div class="card">
+      <h2>Output</h2>
+      <pre class="preview">{{ output }}</pre>
+    </div>
+  {% endif %}
+{% endblock %}

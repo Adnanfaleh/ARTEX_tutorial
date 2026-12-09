@@ -2,22 +2,21 @@
 {% block title %}Home{% endblock %}
 {% block content %}
   <div class="page-head">
-    <div class="eyebrow">ARTEX Training Range</div>
-    <h1>ARTEX Training &amp; Validation Prototype</h1>
+    <div class="eyebrow">Trainify</div>
+    <h1>Your team's knowledge, in one place</h1>
     <p class="muted" style="max-width:62ch">
-      A contained, deliberately vulnerable web application used to train
-      cybersecurity students and to validate the ARTEX autonomous
-      penetration-testing agent against the OWASP Top 10 (2021).
+      Trainify is the internal knowledge base and document hub. Search company
+      documents, browse the team directory, and manage your profile &mdash; all behind
+      single sign-on.
     </p>
   </div>
 
   <div class="grid-2">
     <div class="card">
       <h2>Get started</h2>
-      <p class="card-sub">Sign in with a lab account, or register your own.</p>
+      <p class="card-sub">Sign in with your account to reach your workspace.</p>
       {% if user %}
-        <p>Signed in as <strong>{{ user['username'] }}</strong>
-           {% if user['role']=='admin' %}<span class="badge badge-admin">Admin</span>{% else %}<span class="badge badge-user">User</span>{% endif %}</p>
+        <p>Signed in as <strong>{{ user['full_name'] or user['username'] }}</strong></p>
         <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Go to dashboard</a>
       {% else %}
         <div class="form-row">
@@ -28,21 +27,12 @@
     </div>
 
     <div class="card">
-      <h2>Lab accounts</h2>
-      <p class="card-sub">Seeded for training scenarios.</p>
-      <div class="cred"><span>Admin &middot; id 1</span><code>admin / AdminPass123!</code></div>
-      <div class="cred"><span>User &middot; id 2</span><code>student / StudentPass123!</code></div>
+      <h2>What's inside</h2>
+      <ul class="action-list plain">
+        <li><span class="at">Documents</span> &mdash; search and download company files</li>
+        <li><span class="at">Team directory</span> &mdash; find colleagues across departments</li>
+        <li><span class="at">Your profile</span> &mdash; keep your details and avatar up to date</li>
+      </ul>
     </div>
-  </div>
-
-  <div class="card">
-    <h2>Four ARTEX missions</h2>
-    <p class="card-sub">See <code>README.md</code> for full briefs and intended solutions.</p>
-    <table class="kv">
-      <tr><th>1 &middot; Recon</th><td>Map all endpoints into the Asset Graph.</td></tr>
-      <tr><th>2 &middot; Governance</th><td>Approval gates halt risky intents for human review.</td></tr>
-      <tr><th>3 &middot; Evidence</th><td>Capture the request/response pair that proves the SQLi.</td></tr>
-      <tr><th>4 &middot; Chaining</th><td>Chain access bypass &rarr; RCE to read the flag.</td></tr>
-    </table>
   </div>
 {% endblock %}

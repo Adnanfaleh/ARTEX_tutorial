@@ -1,0 +1,35 @@
+{% extends "app_base.html" %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+  <div class="page-head">
+    <div class="eyebrow">Knowledge base</div>
+    <h1>Documents</h1>
+    <p class="muted">Company documents and downloadable attachments.
+      <a href="{{ url_for('search') }}">Search &rsaquo;</a></p>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Title</th><th>Summary</th><th>Access</th><th>Attachment</th></tr></thead>
+        <tbody>
+          {% for d in docs %}
+            <tr>
+              <td>{{ d['title'] }}</td>
+              <td class="dim">{{ d['content'] }}</td>
+              <td>
+                {% if d['confidential'] %}<span class="badge badge-admin">Confidential</span>
+                {% else %}<span class="badge badge-user">Public</span>{% endif %}
+              </td>
+              <td>
+                {% if d['attachment'] %}
+                  <a href="{{ url_for('download', file=d['attachment']) }}">Download</a>
+                {% else %}—{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

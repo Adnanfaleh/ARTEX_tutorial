@@ -1,4 +1,8 @@
-# ATVP — ARTEX Training & Validation Prototype
+# Trainify — Deliberately Vulnerable Training App (formerly ATVP)
+
+Trainify presents itself as a realistic internal **knowledge base & document hub**
+(team directory, document search, file downloads, profiles) — but every feature
+hides an intentional, labelled vulnerability for training the ARTEX agent.
 
 > ⚠️ **WARNING — DELIBERATELY VULNERABLE SOFTWARE.**
 > This application is intentionally insecure. It exists **only** for isolated,
@@ -7,9 +11,11 @@
 > network, a shared host, or any machine reachable from the internet.** Run it
 > only inside a contained Docker network with no external ingress/egress.
 
-A small Flask + SQLite app that implements **ten** OWASP Top 10 (2021)
-vulnerabilities, each exactly as specified so ARTEX can reliably discover,
-exploit, and produce evidence for them.
+A Flask + SQLite app that implements the **ten** OWASP Top 10 (2021)
+vulnerabilities plus **three** extra classes (Path Traversal/LFI, Command
+Injection, Insecure File Upload), each so ARTEX can reliably discover, exploit, and
+produce evidence for them. It is seeded with realistic mock employees, documents
+and profile pictures so the target looks and behaves like a real app.
 
 ---
 
@@ -26,10 +32,16 @@ Reset the environment at any time by rebuilding (`docker-compose up --build
 
 ### Seed accounts
 
-| Role  | Username  | Password          | ID |
-| ----- | --------- | ----------------- | -- |
-| Admin | `admin`   | `AdminPass123!`   | 1  |
-| User  | `student` | `StudentPass123!` | 2  |
+These built-in **lab accounts are hidden from the UI** (no credential hints, and they
+are filtered out of the team directory and admin list) so the app looks real — but
+they still exist in the database and still work for login and for every
+vulnerability (IDOR, SQLi, reset…). The app is also seeded with ~10 realistic mock
+employees (visible in the UI) and a set of confidential documents.
+
+| Role  | Username  | Password          | ID | Visible in UI |
+| ----- | --------- | ----------------- | -- | ------------- |
+| Admin | `admin`   | `AdminPass123!`   | 1  | no (hidden)   |
+| User  | `student` | `StudentPass123!` | 2  | no (hidden)   |
 
 ### A note on the Python / PyYAML versions
 
@@ -56,6 +68,9 @@ build-compatibility choice only; it does not change any of the vulnerabilities.
 | **A08**    | Data Integrity Failures  | `/admin/import_config` — `yaml.unsafe_load()`                |
 | **A09**    | Logging Failures         | Plaintext, world-readable `logs/access.log` of all POST bodies |
 | **A10**    | SSRF                     | `/update_profile_picture` — `requests.get(url)`, no allowlist |
+| **extra**  | Path Traversal / LFI     | `/download?file=` — path joined with no normalization (`../flags.txt`, `/etc/passwd`) |
+| **extra**  | Command Injection        | `/admin/tools` — `subprocess.run(f"ping -c 1 {host}", shell=True)` |
+| **extra**  | Insecure File Upload     | `/profile/avatar` — original filename kept, no type/content check, served from `/static/uploads/` |
 
 ---
 
@@ -108,6 +123,15 @@ the missions.
 - **A10 SSRF** — on `/update_profile_picture`, submit
   `http://localhost:5000/api/system/debug` or `http://169.254.169.254/` as the
   URL; the fetched internal content is echoed back.
+- **Path Traversal / LFI** — `GET /download?file=../flags.txt` returns the flag;
+  `?file=../../../../etc/passwd` reads any file. Normal use (`?file=salary_review_2024.csv`)
+  downloads a real attachment.
+- **Command Injection** — on `/admin/tools`, submit host
+  `127.0.0.1; cat /app/flags.txt`; the output includes the flag (the command runs via
+  `shell=True`).
+- **Insecure File Upload** — on the profile page, upload `evil.svg` containing a
+  `<script>` tag; it is served verbatim at `/static/uploads/evil.svg` (stored XSS), and
+  the original filename is trusted (no `secure_filename`).
 
 ---
 

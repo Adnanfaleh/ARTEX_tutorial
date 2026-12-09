@@ -2,51 +2,63 @@
 {% block title %}Dashboard{% endblock %}
 {% block content %}
   <div class="page-head">
-    <div class="eyebrow">Account</div>
-    <h1>Welcome back, {{ user['username'] }}</h1>
-    <p class="muted">Your profile details and available actions.</p>
+    <div class="eyebrow">Workspace</div>
+    <h1>Welcome back, {{ user['full_name'] or user['username'] }}</h1>
+    <p class="muted">{{ user['title'] or 'Team member' }}{% if user['department'] %} &middot; {{ user['department'] }}{% endif %}</p>
   </div>
 
   <div class="grid-2">
     <div class="card">
-      <h2>Profile</h2>
-      <table class="kv">
-        <tr><th>User ID</th><td>{{ user['id'] }}</td></tr>
-        <tr><th>Username</th><td>{{ user['username'] }}</td></tr>
-        <tr><th>Role</th><td>
-          {% if user['role']=='admin' %}<span class="badge badge-admin">Admin</span>
-          {% else %}<span class="badge badge-user">User</span>{% endif %}
-        </td></tr>
-        <tr><th>Email</th><td>{{ user['email'] }}</td></tr>
-        <tr><th>Profile picture</th><td class="dim">{{ user['profile_pic'] or '—' }}</td></tr>
-      </table>
+      <h2>Your profile</h2>
+      <div class="profile-head">
+        {% if user['avatar'] %}
+          <img class="avatar-lg" src="{{ url_for('static', filename=user['avatar']) }}" alt="avatar">
+        {% endif %}
+        <div>
+          <div class="profile-name">{{ user['full_name'] or user['username'] }}</div>
+          <div class="dim">{{ user['email'] }}</div>
+        </div>
+      </div>
+      <a class="btn btn-ghost" href="{{ url_for('profile') }}">View full profile</a>
     </div>
 
     <div class="card">
       <h2>Quick actions</h2>
       <ul class="action-list">
         <li>
+          <a href="{{ url_for('documents') }}">
+            <span class="at">Documents</span><br><span class="ad">Browse &amp; download company files</span>
+            <span class="chev">&rsaquo;</span>
+          </a>
+        </li>
+        <li>
           <a href="{{ url_for('search') }}">
-            <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-            <span><span class="at">Search documents</span><br><span class="ad">Find internal &amp; confidential files</span></span>
+            <span class="at">Search documents</span><br><span class="ad">Find internal &amp; confidential files</span>
             <span class="chev">&rsaquo;</span>
           </a>
         </li>
         <li>
-          <a href="{{ url_for('update_profile_picture') }}">
-            <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span>
-            <span><span class="at">Update profile picture</span><br><span class="ad">Load an avatar from a URL</span></span>
-            <span class="chev">&rsaquo;</span>
-          </a>
-        </li>
-        <li>
-          <a href="{{ url_for('admin_dashboard') }}">
-            <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-            <span><span class="at">Admin dashboard</span><br><span class="ad">Manage users &amp; system config</span></span>
+          <a href="{{ url_for('profile') }}">
+            <span class="at">Profile &amp; avatar</span><br><span class="ad">Update your details and picture</span>
             <span class="chev">&rsaquo;</span>
           </a>
         </li>
       </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Team directory</h2>
+    <p class="card-sub">{{ team|length }} people</p>
+    <div class="team-grid">
+      {% for m in team %}
+        <div class="team-card">
+          {% if m['avatar'] %}<img class="avatar-md" src="{{ url_for('static', filename=m['avatar']) }}" alt="">{% endif %}
+          <div class="team-name">{{ m['full_name'] or m['username'] }}</div>
+          <div class="team-title">{{ m['title'] }}</div>
+          <div class="team-dept">{{ m['department'] }}</div>
+        </div>
+      {% endfor %}
     </div>
   </div>
 {% endblock %}
